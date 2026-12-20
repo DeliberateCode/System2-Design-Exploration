@@ -1,0 +1,43 @@
+{
+  "name": "design-exploration",
+  "version": "0.1.0",
+  "description": "Optional divergent architecture exploration before System2 Gate 3.",
+  "schema_version": "1.0.0",
+  "contributions": {
+    "orchestrator": {
+      "gates": {
+        "3": {
+          "consultation": [
+            {
+              "id": "design-exploration-consult",
+              "phase": "pre-delegation",
+              "content_file": "contributions/orchestrator/gate3.md"
+            }
+          ]
+        }
+      }
+    },
+    "auxiliary_agents": [
+      {
+        "name": "design-explorer",
+        "role": "Return one advisory architecture proposal after a read-only review of the assigned hypothesis.",
+        "pipeline": false,
+        "delegation_policy": "orchestrator_optional",
+        "agent_file": "agents/design-explorer.md"
+      }
+    ],
+    "agents": {
+      "design-architect": {
+        "prompt_sections": {
+          "design_constraints": [
+            {
+              "id": "design-exploration-synthesis",
+              "content_file": "contributions/agents/design-architect.md",
+              "inline": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}
